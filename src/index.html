@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StoryPath · Calm School Quests</title>
+    <meta name="description" content="Choose-your-own-adventure Social Story game for autistic students.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" aria-live="polite"></div>
+
+    <!-- Three.js (HTTPS / localhost). SVG explore stays as fallback. -->
+    <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.min.js",
+        "three/addons/loaders/GLTFLoader.js": "./vendor/loaders/GLTFLoader.js"
+      }
+    }
+    </script>
+    <script type="module" src="systems/exploreThree.js"></script>
+
+    <!-- Engine (do not modify) -->
+    <script src="store/store.js"></script>
+
+    <!-- i18n translations (must load before config) -->
+    <script src="translations.js"></script>
+    <script src="config/strings.js"></script>
+    <script src="config/character.js"></script>
+    <script src="config/customize.js"></script>
+    <script src="config/progress.js"></script>
+    <script src="config/balance.js"></script>
+    <script src="config/visuals.js"></script>
+    <script src="config/hotspots.js"></script>
+    <script src="config/npcs.js"></script>
+    <script src="config/audio.js"></script>
+    <script src="config/campus.js"></script>
+    <script src="config/assets3d.js"></script>
+    <script src="config/scenarios.js"></script>
+    <script src="translations-game.js"></script>
+
+    <!-- Systems -->
+    <script src="systems/rulesLib.js"></script>
+    <script src="systems/appSystem.js"></script>
+    <script src="systems/storySystem.js"></script>
+    <script src="systems/sessionSystem.js"></script>
+    <script src="systems/audioSystem.js"></script>
+    <script src="systems/exploreSystem.js"></script>
+
+    <!-- UI -->
+    <script src="ui/inputHandler.js"></script>
+    <script src="ui/renderApp.js"></script>
+
+    <!-- Entry point -->
+    <script src="main.js"></script>
+</body>
+</html>

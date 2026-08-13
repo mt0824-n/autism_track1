@@ -1,0 +1,22 @@
+{
+  "name": "storypath",
+  "private": true,
+  "version": "0.29.1",
+  "description": "StoryPath — Social Story school quests (static HTTPS host)",
+  "scripts": {
+    "build": "node scripts/build-static.js",
+    "dev": "npm run build && node scripts/dev-server.js",
+    "start": "node scripts/dev-server.js",
+    "test": "node scripts/run-tests.js",
+    "smoke": "npm run build && node scripts/smoke-test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "three": "^0.160.0"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^25.5.0"
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-label="A yellow classroom help card">
+  <rect width="640" height="420" fill="#E8F0EA"/>
+  <rect x="110" y="48" width="420" height="324" rx="28" fill="#FFE08A" stroke="#2A4A42" stroke-width="10"/>
+  <rect x="138" y="76" width="364" height="56" rx="14" fill="#2A4A42"/>
+  <text x="320" y="116" text-anchor="middle" fill="#FFF8EC" font-family="Georgia, serif" font-size="32" font-weight="700">HELP CARD</text>
+  <circle cx="320" cy="220" r="58" fill="#FFF8EC" stroke="#2A4A42" stroke-width="8"/>
+  <text x="320" y="242" text-anchor="middle" fill="#2A4A42" font-family="Arial, sans-serif" font-size="72" font-weight="800">?</text>
+  <text x="320" y="318" text-anchor="middle" fill="#2A4A42" font-family="Arial, sans-serif" font-size="22" font-weight="700">I would like help, please.</text>
+</svg>

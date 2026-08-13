@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>StoryPath — Pitch deck (10 slides)</title>
+  <style>
+    :root {
+      --paper: #f3eee3;
+      --ink: #163a36;
+      --ink-soft: #3d5c57;
+      --teal: #1f6b63;
+      --gold: #c4a035;
+      --gold-deep: #8a7018;
+      --sky: #d7e8ef;
+      --card: #fffdf8;
+      --line: #cfc6b3;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: "Segoe UI", "Noto Sans TC", "PingFang TC", sans-serif;
+      background: #1a2e2b;
+      color: var(--ink);
+    }
+    .deck { height: 100%; }
+    .slide {
+      display: none;
+      height: 100%;
+      padding: 5vh 6vw 10vh;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+    }
+    .slide.on { display: flex; flex-direction: column; }
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 12px;
+      background: var(--teal);
+    }
+    .kicker {
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 700;
+      margin: 0 0 0.6rem;
+    }
+    h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.2rem, 5vw, 4.2rem);
+      line-height: 1.05;
+      margin: 0 0 0.4rem;
+    }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.5rem, 3.2vw, 2.4rem);
+      line-height: 1.15;
+      margin: 0 0 0.85rem;
+    }
+    .sub { font-size: 1.25rem; color: var(--ink-soft); margin: 0 0 1.2rem; }
+    .row { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 1.6rem; flex: 1; min-height: 0; }
+    .row.photo { grid-template-columns: 0.7fr 1.3fr; }
+    ul { margin: 0; padding: 0 0 0 1.1rem; font-size: 1.08rem; line-height: 1.45; }
+    li { margin: 0 0 0.5rem; }
+    .shot {
+      background: var(--card);
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 0.7rem 0.75rem 0.65rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+    .shots-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      min-height: 0;
+    }
+    .cap {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin: 0 0 0.4rem;
+    }
+    .shot-imgwrap {
+      flex: 1;
+      min-height: 150px;
+      background: var(--sky);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    .shot-imgwrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .shot-imgwrap.missing::after {
+      content: attr(data-hint);
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--ink-soft);
+    }
+    .file { font-family: ui-monospace, Consolas, monospace; font-size: 0.72rem; color: var(--gold-deep); margin: 0.4rem 0 0; }
+    .pill {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      margin-right: 0.35rem;
+    }
+    .quote {
+      background: var(--card);
+      border-left: 6px solid var(--gold);
+      padding: 0.75rem 1rem;
+      font-size: 1.02rem;
+      line-height: 1.4;
+      margin: 0 0 0.85rem;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
+    th, td { text-align: left; padding: 0.4rem 0.45rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--teal); font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .foot {
+      position: absolute;
+      left: 6vw; right: 6vw; bottom: 2.4vh;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--ink-soft);
+    }
+    .notes {
+      display: none;
+      position: absolute;
+      left: 6vw; right: 6vw; bottom: 7vh;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.4;
+      max-height: 22vh;
+      overflow: auto;
+    }
+    body.show-notes .notes { display: block; }
+    .hero-slide {
+      justify-content: flex-end;
+      padding: 0;
+      background: #163a36 url("shots/00-intro-ad.png") center / cover no-repeat;
+    }
+    .hero-slide::before { background: var(--gold); }
+    .hero-slide .hero-copy {
+      position: relative;
+      z-index: 1;
+      width: min(46vw, 560px);
+      margin: 0 0 8vh 6vw;
+      padding: 1.4rem 1.5rem 1.2rem;
+      background: rgba(243, 238, 227, 0.92);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+    }
+    .brand-tag { font-size: 1.4rem; color: var(--teal); font-weight: 650; margin-bottom: 1.5rem; }
+    .cta { margin-top: 1.5rem; font-size: 1.1rem; }
+    .big-url { font-size: 1.35rem; font-weight: 700; color: var(--teal); margin-top: 0.6rem; }
+    .disclaimer { font-size: 0.78rem; color: var(--ink-soft); max-width: 42rem; }
+    .sports { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.85rem 0 0; }
+    .sports span {
+      background: var(--card);
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 0.28rem 0.7rem;
+      font-size: 0.88rem;
+      font-weight: 650;
+    }
+    @media print {
+      body { background: #fff; }
+      .slide { display: flex !important; height: 100vh; page-break-after: always; overflow: hidden; }
+      .notes, .foot .hint { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <section class="slide on hero-slide" data-notes="Hello. We built StoryPath — a calm school adventure in the browser. Social Stories already help autistic students prepare for real days. We turned that practice into a playable quest: one sentence at a time, a choice that is never wrong, and a repair path instead of a fail screen.">
+    <div class="hero-copy">
+      <p class="kicker">Agent Creativity Hackathon · CodeBuddy (Tencent)</p>
+      <h1>StoryPath</h1>
+      <p class="brand-tag">Calm School Quests · 故事旅程</p>
+      <p class="sub">A Social Story you can walk, choose, and finish — without a fail screen.</p>
+      <p>
+        <span class="pill">PEGI 7</span>
+        <span class="pill">EN / 繁中</span>
+        <span class="pill">Browser</span>
+        <span class="pill">Educational prototype</span>
+      </p>
+      <p class="disclaimer" style="margin-top:1rem">Social Stories™ is a trademark of Carol Gray. Educational demo only.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-notes="A fire drill is loud and unscheduled. A cafeteria is dense. Asking for help means being seen. Printed Social Stories help — but they do not let a student try a plan. Most games fail you. That is the wrong emotion for this job.">
+    <p class="kicker">Page 2 · Problem</p>
+    <h2>School is full of sudden social moments. Practice is often a worksheet.</h2>
+    <div class="row">
+      <div>
+        <ul>
+          <li>Fire drill bell · cafeteria noise · a question I cannot answer yet</li>
+          <li>Typical tools: static PDFs, drills that mark <em>right / wrong</em></li>
+          <li>Typical games: timers, health, game-over — they teach panic, not readiness</li>
+          <li>What is missing: a chance to <strong>try a plan</strong> and still be safe</li>
+        </ul>
+      </div>
+      <aside class="shot">
+        <p class="cap">No gameplay still</p>
+        <div class="shot-imgwrap missing" data-hint="Keep text. Optional Bell / Lunch / Hand-up icons. No distressed-child photos."></div>
+        <p class="file">Icons only</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="slide" data-notes="The player is a student on campus, not a patient in a clinic. Toggle 繁中 and the plaza is the same school. Prompts, Study Cards, and quests follow the language.">
+    <p class="kicker">Page 3 · Audience</p>
+    <h2>Students first. One school, two languages.</h2>
+    <div class="row photo">
+      <div>
+        <ul>
+          <li><strong>Primary:</strong> autistic students (adult nearby if needed)</li>
+          <li><strong>Secondary:</strong> teachers and parents, local logs only</li>
+          <li><strong>繁中 / English</strong> — same plaza, one click</li>
+        </ul>
+      </div>
+      <div class="shots-2">
+        <aside class="shot">
+          <p class="cap">English</p>
+          <div class="shot-imgwrap missing" data-hint="02-campus-plaza.png · five roofs, EN HUD">
+            <img src="shots/02-campus-plaza.png" alt="Campus plaza in English">
+          </div>
+          <p class="file">02-campus-plaza.png</p>
+        </aside>
+        <aside class="shot">
+          <p class="cap">繁中</p>
+          <div class="shot-imgwrap missing" data-hint="02-campus-plaza-zh.png · same camera">
+            <img src="shots/02-campus-plaza-zh.png" alt="Campus plaza in Traditional Chinese">
+          </div>
+          <p class="file">02-campus-plaza-zh.png</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-notes="I am at school. I can talk to a teacher. I can walk to a treat-day van. Same E, no timer, no fail. The van is not a fourth scored quest.">
+    <p class="kicker">Page 4 · Solution</p>
+    <h2>Talk to people. Look at landmarks. Same E.</h2>
+    <p class="quote">Walk close. One prompt. Repair paths — not fail screens. The ice-cream van is a treat-day landmark, not a fourth quest.</p>
+    <div class="row photo">
+      <div>
+        <ul>
+          <li><strong>Campus</strong> — walk, talk, look</li>
+          <li><strong>Quest</strong> — one sentence, pick a plan</li>
+          <li><strong>Care</strong> — no game-over, logs stay local</li>
+        </ul>
+      </div>
+      <div class="shots-2">
+        <aside class="shot">
+          <p class="cap">Talk · teacher</p>
+          <div class="shot-imgwrap missing" data-hint="03-prompt-talk.png · E · Talk, speech card off">
+            <img src="shots/03-prompt-talk.png" alt="Talk prompt next to a teacher">
+          </div>
+          <p class="file">03-prompt-talk.png</p>
+        </aside>
+        <aside class="shot">
+          <p class="cap">Look · ice-cream van</p>
+          <div class="shot-imgwrap missing" data-hint="03-prompt-icecream.png · yellow hatch marker">
+            <img src="shots/03-prompt-icecream.png" alt="Ice-cream van interact prompt">
+          </div>
+          <p class="file">03-prompt-icecream.png</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-notes="Campus is not only corridors. Study a treat-day van, then walk to football, volleyball, and basketball. Same Study Card pattern. No scored minigame.">
+    <p class="kicker">Page 5 · Explore</p>
+    <h2>Look first. Join at your pace. No scores.</h2>
+    <div class="row photo">
+      <div>
+        <ul>
+          <li>Study Card: photo + Meaning / Why / Try / Feeling</li>
+          <li>Van = wait, thank you, or stand aside</li>
+          <li>Courts: watch first, take turns, join when ready</li>
+        </ul>
+        <p class="sports">
+          <span>Football</span>
+          <span>Volleyball</span>
+          <span>Basketball</span>
+        </p>
+      </div>
+      <div class="shots-2">
+        <aside class="shot">
+          <p class="cap">Study · ice-cream van</p>
+          <div class="shot-imgwrap missing" data-hint="04-study-icecream.png · two photos, full subject">
+            <img src="shots/04-study-icecream.png" alt="Ice-cream van Study Card">
+          </div>
+          <p class="file">04-study-icecream.png</p>
+        </aside>
+        <aside class="shot">
+          <p class="cap">Study · basketball</p>
+          <div class="shot-imgwrap missing" data-hint="04-study-basketball.png · court card, no scoreboard">
+            <img src="shots/04-study-basketball.png" alt="Basketball Study Card">
+          </div>
+          <p class="file">04-study-basketball.png</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-notes="We show the fire drill as the example: two plans, never Correct or Wrong. Cafeteria and classwork use the same beat. If they hide at the desk, the teacher walks over. Dignity stays.">
+    <p class="kicker">Page 6 · Practice</p>
+    <h2>Practice a fire drill. Same pattern for the rest.</h2>
+    <div class="row photo">
+      <div>
+        <ul>
+          <li>Helpful plan / Another try — <strong>not</strong> Correct / Wrong</li>
+          <li>Max one coaching line; then repair or affirm</li>
+          <li>Voice: I / the hero — never second-person you</li>
+        </ul>
+      </div>
+      <div class="shots-2">
+        <aside class="shot">
+          <p class="cap">Fire drill · the example</p>
+          <div class="shot-imgwrap missing" data-hint="05-quest-choice.png · Helpful plan / Another try">
+            <img src="shots/05-quest-choice.png" alt="Fire drill choice buttons">
+          </div>
+          <p class="file">05-quest-choice.png</p>
+        </aside>
+        <aside class="shot">
+          <p class="cap">And so on · three quests</p>
+          <div class="shot-imgwrap missing" data-hint="05-quest-cards.png · fire, cafeteria, classwork cards">
+            <img src="shots/05-quest-cards.png" alt="Three quest cards">
+          </div>
+          <p class="file">05-quest-cards.png</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-notes="v0.29 is a playable school. Landmarks are orientation, not a fourth scored quest. Campus, van, sports, and quests are already on slides 3 to 6 — do not collage them again.">
+    <p class="kicker">Page 7 · Prototype</p>
+    <h2>A walkable school. Three quests. Teaching objects.</h2>
+    <div class="row">
+      <div>
+        <table>
+          <thead><tr><th>In the build</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>3D plaza</td><td>Five buildings, color paths, Quiet Garden</td></tr>
+            <tr><td>Sports yards</td><td>Football, volleyball, basketball — watch first</td></tr>
+            <tr><td>Study Cards</td><td>Real photos + Meaning / Why / Try / Feeling</td></tr>
+            <tr><td>NPCs</td><td>Branching talk, familiarity, no fail</td></tr>
+            <tr><td>Locale</td><td>EN / 繁中</td></tr>
+            <tr><td>Educator log</td><td>Choice trail, this browser only</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="shot">
+        <p class="cap">One still · adults</p>
+        <div class="shot-imgwrap missing" data-hint="08-educator.png · local-only sentence visible">
+          <img src="shots/08-educator.png" alt="Educator review">
+        </div>
+        <p class="file">08-educator.png · no collage</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="slide" data-notes="Sensory load is a first-class setting, the way other games treat difficulty. Calm visuals can hide real photographs. If a student is not ready for a photo, they still get the meaning of the object.">
+    <p class="kicker">Page 8 · Care</p>
+    <h2>Comfort is a control, not a slogan.</h2>
+    <div class="row photo">
+      <div>
+        <ul>
+          <li><strong>No lose condition</strong> — no HP, no shame ending</li>
+          <li><strong>Comfort:</strong> Mute · motion · calm · simplify · photos</li>
+          <li><strong>Privacy:</strong> sessions never leave the browser</li>
+        </ul>
+      </div>
+      <div class="shots-2">
+        <aside class="shot">
+          <p class="cap">Comfort panel</p>
+          <div class="shot-imgwrap missing" data-hint="07-comfort.png · five toggles readable">
+            <img src="shots/07-comfort.png" alt="Comfort settings">
+          </div>
+          <p class="file">07-comfort.png</p>
+        </aside>
+        <aside class="shot">
+          <p class="cap">Repair or stars</p>
+          <div class="shot-imgwrap missing" data-hint="06-repair-or-stars.png · no red X">
+            <img src="shots/06-repair-or-stars.png" alt="Quest repair or star row">
+          </div>
+          <p class="file">06-repair-or-stars.png</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-notes="CodeBuddy is not the AI wrote a random game. DESIGN.md first, then TODO, then code. Guards blocked fail states, second-person you, and gore.">
+    <p class="kicker">Page 9 · How we built it</p>
+    <h2>An agent-built game under hard design rules.</h2>
+    <div class="row">
+      <div>
+        <ul>
+          <li>Workflow: design document → task list → code → tests</li>
+          <li>One store, dispatched choices, seeded randomness, replayable sessions</li>
+          <li>Guards: PEGI 7, no quiz-the-student loop, no fail screens</li>
+          <li>Automated tests for story, campus, locale, and explore</li>
+          <li>Ships as static HTTPS — a link, no install</li>
+        </ul>
+      </div>
+      <aside class="shot">
+        <p class="cap">One still</p>
+        <div class="shot-imgwrap missing" data-hint="08-educator.png · data stays in this browser">
+          <img src="shots/08-educator.png" alt="Educator review">
+        </div>
+        <p class="file">08-educator.png</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="slide" data-notes="StoryPath is a calm school you can open in a tab. Please watch the two-minute playthrough — then try it. We want educator feedback and a path to try this with real students. Thank you.">
+    <p class="kicker">Page 10 · Ask</p>
+    <h2>Play it. Then help us take it into classrooms.</h2>
+    <div class="row">
+      <div>
+        <ul>
+          <li><strong>Now:</strong> playable web prototype · 3 quests · bilingual campus</li>
+          <li><strong>Next:</strong> more missions · school-owned photos · optional TTS · classroom pilot</li>
+          <li><strong>Ask:</strong> educator feedback, a pilot partner, the win</li>
+        </ul>
+        <p class="cta">Paste your live URL:</p>
+        <p class="big-url">https://your-play-url</p>
+        <p class="disclaimer">Educational prototype · Agent Creativity Hackathon · CodeBuddy (Tencent). Social Stories™ is a trademark of Carol Gray.</p>
+      </div>
+      <aside class="shot">
+        <p class="cap">One image · close</p>
+        <div class="shot-imgwrap missing" data-hint="01-title.png or 06-repair-or-stars.png · add QR">
+          <img src="shots/01-title.png" alt="StoryPath title">
+        </div>
+        <p class="file">01-title.png</p>
+      </aside>
+    </div>
+  </section>
+
+</div>
+<div class="foot">
+  <span>StoryPath · Calm School Quests</span>
+  <span id="num">1 / 10</span>
+  <span class="hint">← → Space · N notes · P print</span>
+</div>
+<div class="notes" id="notes"></div>
+<script>
+(function () {
+  var slides = [].slice.call(document.querySelectorAll('.slide'))
+  var i = 0
+  var notes = document.getElementById('notes')
+  var num = document.getElementById('num')
+  function show(n) {
+    i = (n + slides.length) % slides.length
+    slides.forEach(function (s, k) { s.classList.toggle('on', k === i) })
+    notes.textContent = slides[i].getAttribute('data-notes') || ''
+    num.textContent = (i + 1) + ' / ' + slides.length
+  }
+  show(0)
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); show(i + 1) }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); show(i - 1) }
+    if (e.key === 'n' || e.key === 'N') document.body.classList.toggle('show-notes')
+    if (e.key === 'Home') show(0)
+    if (e.key === 'End') show(slides.length - 1)
+  })
+  document.getElementById('deck').addEventListener('click', function (e) {
+    if (e.target.closest('a')) return
+    show(i + (e.clientX > window.innerWidth / 2 ? 1 : -1))
+  })
+  ;[].forEach.call(document.querySelectorAll('.shot-imgwrap img'), function (img) {
+    function mark() {
+      img.parentNode.classList.add('missing')
+      img.style.display = 'none'
+    }
+    img.addEventListener('error', mark)
+    img.addEventListener('load', function () {
+      img.parentNode.classList.remove('missing')
+      img.style.display = 'block'
+    })
+    if (img.complete && img.naturalWidth === 0) mark()
+    if (img.complete && img.naturalWidth > 0) img.parentNode.classList.remove('missing')
+  })
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tests</title>
+    <style>
+        body {
+            font-family: 'Courier New', monospace;
+            padding: 2rem;
+            background: #1a1a2e;
+            color: #ccc;
+        }
+        h1 { margin-bottom: 1rem; color: #eee; }
+        .pass { color: #4ade80; }
+        .fail { color: #f87171; font-weight: bold; }
+        .summary {
+            font-size: 1.2em;
+            margin-bottom: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #333;
+        }
+        div { padding: 2px 0; }
+    </style>
+</head>
+<body>
+
+    <h1>Test Results</h1>
+    <div id="results">Running...</div>
+
+    <script src="../src/store/store.js"></script>
+    <script src="../src/translations.js"></script>
+    <script src="../src/config/strings.js"></script>
+    <script src="../src/config/character.js"></script>
+    <script src="../src/config/customize.js"></script>
+    <script src="../src/config/progress.js"></script>
+    <script src="../src/config/balance.js"></script>
+    <script src="../src/config/visuals.js"></script>
+    <script src="../src/config/hotspots.js"></script>
+    <script src="../src/config/npcs.js"></script>
+    <script src="../src/config/audio.js"></script>
+    <script src="../src/config/campus.js"></script>
+    <script src="../src/config/scenarios.js"></script>
+    <script src="../src/translations-game.js"></script>
+    <script src="../src/systems/rulesLib.js"></script>
+    <script src="../src/systems/appSystem.js"></script>
+    <script src="../src/systems/storySystem.js"></script>
+    <script src="../src/systems/sessionSystem.js"></script>
+    <script src="../src/systems/audioSystem.js"></script>
+    <script src="../src/systems/exploreSystem.js"></script>
+
+    <script src="helpers.js"></script>
+    <script src="test-store.js"></script>
+    <script src="test-story.js"></script>
+
+    <script>TestRunner.printResults()</script>
+
+</body>
+</html>
